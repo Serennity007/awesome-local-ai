@@ -10,7 +10,7 @@
 
 条目按职责分组：推理运行时、用户界面、端侧部署和本地训练。Star 数是 2026-12-26 的热度快照，不是性能排名。选型时请按模型支持、硬件后端和许可证核对。
 
-**快照日期 2026-12-26** · **35 个条目** · **4 个分节** · **35 个 GitHub 仓库**
+**快照日期 2026-12-26** · **39 个条目** · **4 个分节** · **39 个 GitHub 仓库**
 
 ## 按约束选型
 
@@ -24,6 +24,19 @@
 | 单张家用 GPU 微调模型 | [Unsloth](https://github.com/unslothai/unsloth) |
 | 离线语音转文字 | [whisper.cpp](https://github.com/ggml-org/whisper.cpp) |
 | 在浏览器里运行 LLM | [WebLLM](https://github.com/mlc-ai/web-llm) |
+
+## AI Builder 系列
+
+本清单是 AI Builder 六个合集之一，从本地运行到自主科研，覆盖构建 AI 系统的主要层：
+
+| 合集 | 关注点 |
+| --- | --- |
+| [Agent 记忆](https://github.com/Serennity007/awesome-agent-memory) | 记忆层、时序图谱、基准与论文 |
+| [Agent 评测](https://github.com/Serennity007/awesome-agent-evals) | Agent 基准、评测框架与可观测性工具 |
+| [本地 AI](https://github.com/Serennity007/awesome-local-ai) | 推理运行时、桌面应用、端侧部署与本地微调 |
+| [LLM 推理](https://github.com/Serennity007/awesome-llm-reasoning) | 开源推理模型、RLVR 后训练、推理时计算与基准 |
+| [AI 科学家](https://github.com/Serennity007/awesome-ai-scientists) | 自主科研系统、深度研究与科研 Agent |
+| [合成数据](https://github.com/Serennity007/awesome-synthetic-data) | 数据生成、治理、开放数据集与表格/医疗模拟 |
 
 ## 目录
 
@@ -67,6 +80,10 @@
 | [LobeHub](https://github.com/lobehub/lobehub) | 可自托管的 AI 工作台，用于在聊天界面之外构建和运行 Agent 团队。 | 86.9k |
 | [Khoj](https://github.com/khoj-ai/khoj) | 私有 AI 第二大脑，可用本地或托管 LLM 基于文档与网页回答问题。 | 38.5k |
 | [LM Studio CLI](https://github.com/lmstudio-ai/lms) | LM Studio 本地模型运行时的命令行接口，适合脚本化本地推理。 | 5.5k |
+| [Dify](https://github.com/langgenius/dify) | 可自托管的工作台，用多种模型供应商和工具搭建 Agent 工作流与 RAG 管线。 | 163.7k |
+| [RAGFlow](https://github.com/infiniflow/ragflow) | 自托管 RAG 引擎，提供深度文档理解与面向私有知识库的 Agent 能力。 | 95.9k |
+| [SillyTavern](https://github.com/SillyTavern/SillyTavern) | 面向高级用户的本地/远程 LLM 前端，提供角色卡、提示模板与扩展。 | 37.1k |
+| [llama.vscode](https://github.com/ggml-org/llama.vscode) | 基于 llama.cpp 的 VS Code 扩展，提供本地 LLM 辅助代码与文本补全。 | 1.6k |
 
 ## 端侧、浏览器与边缘部署
 

@@ -10,7 +10,7 @@ Cloud APIs are convenient until latency, cost, privacy or offline use gets in th
 
 Entries are grouped by the job they do: inference runtimes, user interfaces, on-device deployment and local training. Star counts are a 2026-12-26 snapshot, not a benchmark. Check model support, hardware backend and license for your own workload.
 
-**Snapshot 2026-12-26** · **35 entries** · **4 sections** · **35 GitHub repositories**
+**Snapshot 2026-12-26** · **39 entries** · **4 sections** · **39 GitHub repositories**
 
 ## Pick by constraint
 
@@ -24,6 +24,19 @@ Entries are grouped by the job they do: inference runtimes, user interfaces, on-
 | Fine-tune a model on a single consumer GPU | [Unsloth](https://github.com/unslothai/unsloth) |
 | Run speech-to-text offline | [whisper.cpp](https://github.com/ggml-org/whisper.cpp) |
 | Run an LLM inside the browser | [WebLLM](https://github.com/mlc-ai/web-llm) |
+
+## The AI Builder series
+
+This list is one of six AI Builder collections, covering the layers of building AI systems from local runtimes to autonomous research:
+
+| Collection | Focus |
+| --- | --- |
+| [Agent Memory](https://github.com/Serennity007/awesome-agent-memory) | Memory layers, temporal graphs, benchmarks and papers |
+| [Agent Evals](https://github.com/Serennity007/awesome-agent-evals) | Agent benchmarks, evaluation frameworks and observability |
+| [Local AI](https://github.com/Serennity007/awesome-local-ai) | Inference runtimes, desktop apps, on-device deployment and local tuning |
+| [LLM Reasoning](https://github.com/Serennity007/awesome-llm-reasoning) | Open reasoning models, RLVR, inference-time compute and benchmarks |
+| [AI Scientists](https://github.com/Serennity007/awesome-ai-scientists) | Autonomous research systems, deep research and scientific agents |
+| [Synthetic Data](https://github.com/Serennity007/awesome-synthetic-data) | Generation, curation, open datasets and tabular/health simulation |
 
 ## Contents
 
@@ -67,6 +80,10 @@ User-facing applications that sit on top of local runtimes or let you mix local 
 | [LobeHub](https://github.com/lobehub/lobehub) | Self-hostable AI workspace for building and running agent teams alongside chat interfaces. | 86.9k |
 | [Khoj](https://github.com/khoj-ai/khoj) | Private AI second brain that answers from your documents and the web using local or hosted LLMs. | 38.5k |
 | [LM Studio CLI](https://github.com/lmstudio-ai/lms) | Command-line interface for LM Studio's local model runtime, useful for scripting local inference. | 5.5k |
+| [Dify](https://github.com/langgenius/dify) | Self-hostable workspace for building agentic workflows and RAG pipelines with many model providers and tools. | 163.7k |
+| [RAGFlow](https://github.com/infiniflow/ragflow) | Self-hosted RAG engine with deep document understanding and agent capabilities over private knowledge bases. | 95.9k |
+| [SillyTavern](https://github.com/SillyTavern/SillyTavern) | Power-user frontend for local and remote LLM backends, with character cards, prompt templates and extensions. | 37.1k |
+| [llama.vscode](https://github.com/ggml-org/llama.vscode) | VS Code extension for local LLM-assisted code and text completion backed by llama.cpp. | 1.6k |
 
 ## On-device, browser and edge deployment
 
