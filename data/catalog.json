@@ -1,0 +1,84 @@
+{
+  "repo": "awesome-local-ai",
+  "title": "Awesome Local AI",
+  "tagline_en": "Run, serve, adapt and build with AI models on hardware you control.",
+  "tagline_zh": "在自己的硬件上运行、部署、微调和构建 AI 应用。",
+  "updated": "2026-12-26",
+  "intro_en": [
+    "Cloud APIs are convenient until latency, cost, privacy or offline use gets in the way. This list maps the open-source stack for running LLMs, speech and multimodal models on laptops, workstations, servers and edge devices.",
+    "Entries are grouped by the job they do: inference runtimes, user interfaces, on-device deployment and local training. Star counts are a 2026-12-26 snapshot, not a benchmark. Check model support, hardware backend and license for your own workload."
+  ],
+  "intro_zh": [
+    "云 API 很方便，但延迟、成本、隐私或离线需求会让人重新考虑本地运行。本清单梳理在笔记本、工作站、服务器和边缘设备上运行 LLM、语音与多模态模型的开源栈。",
+    "条目按职责分组：推理运行时、用户界面、端侧部署和本地训练。Star 数是 2026-12-26 的热度快照，不是性能排名。选型时请按模型支持、硬件后端和许可证核对。"
+  ],
+  "principles_en": [
+    "Local is a deployment choice, not a security guarantee. Model files, plugins and downloaded code still need trust boundaries.",
+    "Pick the runtime for the hardware: llama.cpp/MLX for personal machines, vLLM/SGLang/TensorRT-LLM for GPU servers, LiteRT/ExecuTorch/MNN for edge.",
+    "Measure time-to-first-token, decode throughput and peak memory on your own prompt lengths.",
+    "Check quantization format and license before downloading a model; quantized weights can trade quality for memory."
+  ],
+  "principles_zh": [
+    "本地部署是一种架构选择，不是安全保证。模型文件、插件和下载的代码仍需信任边界。",
+    "按硬件选运行时：个人电脑看 llama.cpp/MLX，GPU 服务器看 vLLM/SGLang/TensorRT-LLM，端侧看 LiteRT/ExecuTorch/MNN。",
+    "用自己的提示词长度实测首 token 延迟、解码吞吐和峰值内存。",
+    "下载模型前核对量化格式与许可证；量化权重是用质量换内存的取舍。"
+  ],
+  "contributing_en": "One project per PR. Give the canonical repository, the model types it runs, the hardware backends it supports and one practical limitation. We prefer projects that still accept issues or have clear maintenance status.",
+  "contributing_zh": "每个 PR 只加一个项目。给出规范仓库、支持的模型类型、硬件后端和一条实际限制。优先收录仍响应 issue 或维护状态清楚的项目。",
+  "picks": [
+    {"need_en": "Run a model on a laptop with the least setup", "need_zh": "在笔记本上以最少配置跑模型", "pick": "Ollama"},
+    {"need_en": "Serve many concurrent requests on NVIDIA GPUs", "need_zh": "在 NVIDIA GPU 上服务高并发请求", "pick": "vLLM"},
+    {"need_en": "High-throughput serving with structured/agent workloads", "need_zh": "结构化输出与 Agent 场景的高吞吐服务", "pick": "SGLang"},
+    {"need_en": "Consumer UI over local or hosted models", "need_zh": "给本地或托管模型加一个消费级界面", "pick": "Open WebUI"},
+    {"need_en": "Apple silicon inference", "need_zh": "Apple 芯片上的推理", "pick": "MLX LM"},
+    {"need_en": "Fine-tune a model on a single consumer GPU", "need_zh": "单张家用 GPU 微调模型", "pick": "Unsloth"},
+    {"need_en": "Run speech-to-text offline", "need_zh": "离线语音转文字", "pick": "whisper.cpp"},
+    {"need_en": "Run an LLM inside the browser", "need_zh": "在浏览器里运行 LLM", "pick": "WebLLM"}
+  ],
+  "sections": [
+    {"id":"runtimes","title_en":"Local inference engines and runtimes","title_zh":"本地推理引擎与运行时","intro_en":"Execution engines that load weights and generate tokens or embeddings on your own hardware.","intro_zh":"在自己的硬件上加载权重、生成 token 或向量表示的推理引擎。","items":[
+      {"name":"Ollama","type":"repository","url":"https://github.com/ollama/ollama","stars":191448,"desc_en":"Model runner and local API with simple model pull/run commands and a large curated model library.","desc_zh":"模型运行器与本地 API，提供简单的 pull/run 命令和较大的模型库。"},
+      {"name":"llama.cpp","type":"repository","url":"https://github.com/ggml-org/llama.cpp","stars":140753,"desc_en":"C/C++ LLM inference over the GGML/GGUF stack; broad quantization support and CPU, Metal, CUDA, Vulkan backends.","desc_zh":"基于 GGML/GGUF 的 C/C++ LLM 推理栈，量化支持广，覆盖 CPU、Metal、CUDA、Vulkan 后端。"},
+      {"name":"vLLM","type":"repository","url":"https://github.com/vllm-project/vllm","stars":99619,"desc_en":"High-throughput serving engine using paged attention and continuous batching for local GPU servers.","desc_zh":"使用 PagedAttention 与连续批处理的高吞吐服务引擎，适合本地 GPU 服务器。"},
+      {"name":"SGLang","type":"repository","url":"https://github.com/sgl-project/sglang","stars":40218,"desc_en":"High-performance serving framework for LLMs and multimodal models, with RadixAttention prefix caching and structured-output support.","desc_zh":"面向 LLM 与多模态模型的高性能服务框架，支持 RadixAttention 前缀缓存与结构化输出。"},
+      {"name":"LocalAI","type":"repository","url":"https://github.com/mudler/LocalAI","stars":51152,"desc_en":"Drop-in OpenAI-compatible local inference engine covering text, vision, voice, image and video models without requiring a GPU.","desc_zh":"兼容 OpenAI API 的本地推理引擎，覆盖文本、视觉、语音、图像与视频模型，可不依赖 GPU。"},
+      {"name":"KoboldCpp","type":"repository","url":"https://github.com/LostRuins/koboldcpp","stars":12631,"desc_en":"Single-file GGUF runner with a bundled KoboldAI interface; popular for local creative-writing setups.","desc_zh":"单文件 GGUF 运行器，内置 KoboldAI 界面，常用于本地创意写作。"},
+      {"name":"MLC LLM","type":"repository","url":"https://github.com/mlc-ai/mlc-llm","stars":23648,"desc_en":"Universal LLM deployment through ML compilation, targeting many GPU and mobile backends.","desc_zh":"通过 ML 编译实现通用 LLM 部署，面向多种 GPU 与移动端后端。"},
+      {"name":"MLX","type":"repository","url":"https://github.com/ml-explore/mlx","stars":29633,"desc_en":"Array and ML framework from Apple optimized for unified memory on Apple silicon.","desc_zh":"Apple 的数组与机器学习框架，针对 Apple 芯片统一内存优化。"},
+      {"name":"MLX LM","type":"repository","url":"https://github.com/ml-explore/mlx-lm","stars":8083,"desc_en":"Run, quantize and fine-tune LLMs with MLX, with an OpenAI-compatible server and CLI.","desc_zh":"用 MLX 运行、量化和微调 LLM，提供 CLI 与兼容 OpenAI 的服务器。"},
+      {"name":"TensorRT-LLM","type":"repository","url":"https://github.com/NVIDIA/TensorRT-LLM","stars":15372,"desc_en":"NVIDIA's Python API and runtimes for optimized LLM inference on TensorRT, including quantized and multi-GPU kernels.","desc_zh":"NVIDIA 的 Python API 与运行时，基于 TensorRT 优化 LLM 推理，包含量化与多 GPU 内核。"},
+      {"name":"Exo","type":"repository","url":"https://github.com/exo-explore/exo","stars":48970,"desc_en":"Run models across a cluster of everyday devices by coordinating compute and memory peer to peer.","desc_zh":"点对点协调日常设备的算力与内存，跨设备集群运行模型。"},
+      {"name":"Triton Inference Server","type":"repository","url":"https://github.com/triton-inference-server/server","stars":11226,"desc_en":"Optimized cloud and edge inferencing server supporting multiple ML frameworks and model backends.","desc_zh":"面向云与边缘的推理服务器，支持多种机器学习框架和后端。"}
+    ]},
+    {"id":"apps","title_en":"Desktop apps and self-hosted interfaces","title_zh":"桌面应用与自托管界面","intro_en":"User-facing applications that sit on top of local runtimes or let you mix local and hosted model providers.","intro_zh":"构建在本地运行时之上的界面，或可混合本地与托管模型的应用。","items":[
+      {"name":"Open WebUI","type":"repository","url":"https://github.com/open-webui/open-webui","stars":162120,"desc_en":"Extensible self-hosted AI interface for Ollama and OpenAI-compatible APIs, with RAG, tools and multi-user workspaces.","desc_zh":"可扩展的自托管 AI 界面，支持 Ollama 与兼容 OpenAI 的 API，含 RAG、工具与多用户工作区。"},
+      {"name":"Jan","type":"repository","url":"https://github.com/janhq/jan","stars":46899,"desc_en":"Open-source desktop alternative to hosted chat clients that can run offline on your computer.","desc_zh":"开源的桌面聊天客户端替代品，可在本机离线运行。"},
+      {"name":"Text Generation WebUI","type":"repository","url":"https://github.com/oobabooga/textgen","stars":47769,"desc_en":"Desktop app for local LLMs with text, vision and tool-calling support plus OpenAI/Anthropic-compatible APIs.","desc_zh":"本地 LLM 桌面应用，支持文本、视觉与工具调用，并提供兼容 OpenAI/Anthropic 的 API。"},
+      {"name":"GPT4All","type":"repository","url":"https://github.com/nomic-ai/gpt4all","stars":77334,"desc_en":"Long-running desktop app for running local LLMs on consumer hardware; check current release cadence before standardizing on it.","desc_zh":"面向消费级硬件的长期本地 LLM 桌面应用；作为基础设施采用前先核对其更新节奏。"},
+      {"name":"AnythingLLM","type":"repository","url":"https://github.com/Mintplex-Labs/anything-llm","stars":69613,"desc_en":"Local-first desktop and server workspace that turns documents into private RAG chats and agents.","desc_zh":"本地优先的桌面与服务器工作区，把文档变成私有 RAG 对话和 Agent。"},
+      {"name":"LibreChat","type":"repository","url":"https://github.com/LibreChat-AI/LibreChat","stars":48609,"desc_en":"Self-hosted multi-model chat platform with agents, MCP, artifacts, web search, memory and multi-user access.","desc_zh":"自托管多模型聊天平台，含 Agent、MCP、Artifacts、网页搜索、记忆与多用户管理。"},
+      {"name":"LobeHub","type":"repository","url":"https://github.com/lobehub/lobehub","stars":86930,"desc_en":"Self-hostable AI workspace for building and running agent teams alongside chat interfaces.","desc_zh":"可自托管的 AI 工作台，用于在聊天界面之外构建和运行 Agent 团队。"},
+      {"name":"Khoj","type":"repository","url":"https://github.com/khoj-ai/khoj","stars":38545,"desc_en":"Private AI second brain that answers from your documents and the web using local or hosted LLMs.","desc_zh":"私有 AI 第二大脑，可用本地或托管 LLM 基于文档与网页回答问题。"},
+      {"name":"LM Studio CLI","type":"repository","url":"https://github.com/lmstudio-ai/lms","stars":5525,"desc_en":"Command-line interface for LM Studio's local model runtime, useful for scripting local inference.","desc_zh":"LM Studio 本地模型运行时的命令行接口，适合脚本化本地推理。"}
+    ]},
+    {"id":"edge","title_en":"On-device, browser and edge deployment","title_zh":"端侧、浏览器与边缘部署","intro_en":"Runtimes and demos that bring inference to phones, browsers, embedded devices and offline speech.","intro_zh":"把推理带到手机、浏览器、嵌入式设备和离线语音场景的运行时与示例。","items":[
+      {"name":"LiteRT","type":"repository","url":"https://github.com/google-ai-edge/LiteRT","stars":3785,"desc_en":"Google's on-device ML and GenAI deployment framework and successor to TensorFlow Lite.","desc_zh":"Google 的端侧机器学习与 GenAI 部署框架，TensorFlow Lite 的继任者。"},
+      {"name":"MediaPipe","type":"repository","url":"https://github.com/google-ai-edge/mediapipe","stars":38334,"desc_en":"Cross-platform customizable ML solutions for live and streaming media on mobile and edge devices.","desc_zh":"跨平台可定制的 ML 方案，用于移动与边缘设备上的实时和流式媒体处理。"},
+      {"name":"Google AI Edge Gallery","type":"repository","url":"https://github.com/google-ai-edge/gallery","stars":25899,"desc_en":"Hands-on gallery for running on-device ML and GenAI use cases locally on a phone.","desc_zh":"在手机上体验端侧机器学习与 GenAI 用例的示例应用。"},
+      {"name":"WebLLM","type":"repository","url":"https://github.com/mlc-ai/web-llm","stars":19511,"desc_en":"High-performance in-browser LLM inference engine using WebGPU and WebAssembly.","desc_zh":"基于 WebGPU 与 WebAssembly 的高性能浏览器内 LLM 推理引擎。"},
+      {"name":"ExecuTorch","type":"repository","url":"https://github.com/pytorch/executorch","stars":5264,"desc_en":"PyTorch on-device inference runtime for mobile, embedded and edge hardware.","desc_zh":"面向移动、嵌入式和边缘硬件的 PyTorch 端侧推理运行时。"},
+      {"name":"MNN","type":"repository","url":"https://github.com/alibaba/MNN","stars":16852,"desc_en":"Lightweight inference engine from Alibaba for on-device LLMs and edge AI.","desc_zh":"阿里巴巴的轻量推理引擎，支持端侧 LLM 与边缘 AI。"},
+      {"name":"ncnn","type":"repository","url":"https://github.com/Tencent/ncnn","stars":24257,"desc_en":"High-performance neural network inference framework optimized for mobile platforms.","desc_zh":"针对移动平台优化的高性能神经网络推理框架。"},
+      {"name":"whisper.cpp","type":"repository","url":"https://github.com/ggml-org/whisper.cpp","stars":56471,"desc_en":"C/C++ port of Whisper for offline speech recognition on CPUs and diverse accelerators.","desc_zh":"Whisper 的 C/C++ 移植，在 CPU 及多种加速器上离线语音识别。"},
+      {"name":"Candle","type":"repository","url":"https://github.com/huggingface/candle","stars":21605,"desc_en":"Minimalist Rust ML framework with LLM, embedding and multimodal examples.","desc_zh":"极简 Rust 机器学习框架，提供 LLM、向量与多模态示例。"}
+    ]},
+    {"id":"training","title_en":"Local fine-tuning and adaptation","title_zh":"本地微调与适配","intro_en":"Tools for adapting open weights on your own GPUs or workstation instead of training from scratch.","intro_zh":"在自己的 GPU 或工作站上适配开源权重，而不是从头训练。","items":[
+      {"name":"Unsloth","type":"repository","url":"https://github.com/unslothai/unsloth","stars":85265,"desc_en":"Memory-efficient fine-tuning and local running of LLMs and diffusion models with optimized kernels.","desc_zh":"以优化内核实现省显存的 LLM 与扩散模型微调和本地运行。"},
+      {"name":"Axolotl","type":"repository","url":"https://github.com/axolotl-ai-cloud/axolotl","stars":12827,"desc_en":"Config-driven fine-tuning toolkit for many open models and training methods, including LoRA and full fine-tuning.","desc_zh":"配置驱动的微调工具包，支持多种开源模型与 LoRA、全参微调等方法。"},
+      {"name":"PEFT","type":"repository","url":"https://github.com/huggingface/peft","stars":22071,"desc_en":"Parameter-efficient fine-tuning library with LoRA, prefix tuning and related adapters integrated into Transformers.","desc_zh":"参数高效微调库，提供 LoRA、Prefix Tuning 等适配器并与 Transformers 集成。"},
+      {"name":"TRL","type":"repository","url":"https://github.com/huggingface/trl","stars":20096,"desc_en":"Train and align transformer models with SFT, DPO, GRPO and other reinforcement-learning methods.","desc_zh":"用 SFT、DPO、GRPO 等强化学习方法训练和对齐 Transformer 模型。"},
+      {"name":"LlamaFactory","type":"repository","url":"https://github.com/hiyouga/LlamaFactory","stars":76712,"desc_en":"Unified fine-tuning framework covering 100+ LLMs and VLMs with a web UI and efficient training recipes.","desc_zh":"统一微调框架，覆盖 100+ LLM 与 VLM，提供 Web UI 和高效训练配方。"}
+    ]}
+  ]
+}
